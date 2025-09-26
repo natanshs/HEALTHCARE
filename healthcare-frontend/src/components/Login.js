@@ -39,7 +39,19 @@ const Login = () => {
       await authService.login(formData);
       navigate('/dashboard');
     } catch (error) {
-      setError(error.response?.data?.error || 'Login failed. Please try again.');
+      const errorData = error.response?.data;
+      let errorMessage = 'Login failed. Please try again.';
+      if (errorData) {
+        if (errorData.non_field_errors) {
+          errorMessage = errorData.non_field_errors[0];
+        } else {
+          const firstError = Object.values(errorData)[0];
+          if (firstError && Array.isArray(firstError)) {
+            errorMessage = firstError[0];
+          }
+        }
+      }
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }

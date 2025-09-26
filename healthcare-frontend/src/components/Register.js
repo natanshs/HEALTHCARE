@@ -22,7 +22,7 @@ const Register = () => {
     confirmPassword: '',
     first_name: '',
     last_name: '',
-    phone_number: '',
+    phone: '',
     address: '',
     date_of_birth: '',
   });
@@ -65,7 +65,7 @@ const Register = () => {
 
     // Phone number validation: exactly 10 digits
     const phoneRegex = /^\d{10}$/;
-    if (!phoneRegex.test(formData.phone_number.replace(/\D/g, ''))) {
+    if (!phoneRegex.test(formData.phone.replace(/\D/g, ''))) {
       setError('Phone number must be exactly 10 digits');
       setLoading(false);
       return;
@@ -78,15 +78,15 @@ const Register = () => {
         password: formData.password,
         first_name: formData.first_name,
         last_name: formData.last_name,
-        phone_number: formData.phone_number,
+        phone: formData.phone,
       };
 
       const response = await authService.register(userData);
       
       // Set tokens from register response if available
-      if (response.tokens) {
-        localStorage.setItem('access_token', response.tokens.access);
-        localStorage.setItem('refresh_token', response.tokens.refresh);
+      if (response.access && response.refresh) {
+        localStorage.setItem('access_token', response.access);
+        localStorage.setItem('refresh_token', response.refresh);
       }
       
       navigate('/dashboard');
@@ -204,11 +204,11 @@ const Register = () => {
                 <TextField
                   required
                   fullWidth
-                  id="phone_number"
+                  id="phone"
                   label="Phone Number"
-                  name="phone_number"
+                  name="phone"
                   autoComplete="tel"
-                  value={formData.phone_number}
+                  value={formData.phone}
                   onChange={handleChange}
                 />
               </Grid>
